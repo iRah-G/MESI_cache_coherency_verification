@@ -1,0 +1,83 @@
+session multi_core_regress
+{
+	top_dir : $ENV(PWD)/regression/ ;
+	pre_session_script : <text> echo "pre_session_script" </text>;
+};
+
+
+group all_test {
+
+      run_script: "cd $ENV(PWD) ; xrun -f run_vm.f +UVM_TESTNAME=read_miss_icache" ;
+      scan_script: "vm_scan.pl ius.flt shell.flt" ;
+      count : 1;
+      pre_commands: "";
+      timeout: 13000000;
+      sv_seed: random;
+
+      test exclusive_busrdx_to_invalid_test {
+      	   run_script: "cd $ENV(PWD) ; xrun -f run_vm.f +UVM_TESTNAME=exclusive_busrdx_to_invalid_test" ;
+           scan_script: "vm_scan.pl ius.flt shell.flt" ;
+	   count : 10;
+      };
+
+      test five_trans_test {
+      	   run_script: "cd $ENV(PWD) ; xrun -f run_vm.f +UVM_TESTNAME=five_trans_test" ;
+           scan_script: "vm_scan.pl ius.flt shell.flt" ;
+	   count : 10;
+      };
+
+      test icache_eviction_mesi_test {
+      	   run_script: "cd $ENV(PWD) ; xrun -f run_vm.f +UVM_TESTNAME=icache_eviction_mesi_test" ;
+           scan_script: "vm_scan.pl ius.flt shell.flt" ;
+	   count : 10;
+      };
+
+      test icache_eviction_test {
+      	   run_script: "cd $ENV(PWD) ; xrun -f run_vm.f +UVM_TESTNAME=icache_eviction_test" ;
+           scan_script: "vm_scan.pl ius.flt shell.flt" ;
+	   count : 10;
+      };
+
+      test lru_way3_eviction_test {
+      	   run_script: "cd $ENV(PWD) ; xrun -f run_vm.f +UVM_TESTNAME=lru_way3_eviction_test" ;
+           scan_script: "vm_scan.pl ius.flt shell.flt" ;
+	   count : 10;
+      };
+
+      test lv2_writehit_wrong_way_test {
+      	   run_script: "cd $ENV(PWD) ; xrun -f run_vm.f +UVM_TESTNAME=lv2_writehit_wrong_way_test" ;
+           scan_script: "vm_scan.pl ius.flt shell.flt" ;
+	   count : 10;
+      };
+
+      test mesi_shared_snoop_test {
+      	   run_script: "cd $ENV(PWD) ; xrun -f run_vm.f +UVM_TESTNAME=mesi_shared_snoop_test" ;
+           scan_script: "vm_scan.pl ius.flt shell.flt" ;
+	   count : 10;
+      };
+
+      test multicore_writeback_contention_test {
+      	   run_script: "cd $ENV(PWD) ; xrun -f run_vm.f +UVM_TESTNAME=multicore_writeback_contention_test" ;
+           scan_script: "vm_scan.pl ius.flt shell.flt" ;
+	   count : 10;
+      };
+
+      test snoop_invalidate_mesi_test {
+      	   run_script: "cd $ENV(PWD) ; xrun -f run_vm.f +UVM_TESTNAME=snoop_invalidate_mesi_test" ;
+           scan_script: "vm_scan.pl ius.flt shell.flt" ;
+	   count : 10;
+      };
+
+      test write_miss_invalid_to_modified_test {
+      	   run_script: "cd $ENV(PWD) ; xrun -f run_vm.f +UVM_TESTNAME=write_miss_invalid_to_modified_test" ;
+           scan_script: "vm_scan.pl ius.flt shell.flt" ;
+	   count : 10;
+      };
+
+      test write_miss_modified_victim_test {
+      	   run_script: "cd $ENV(PWD) ; xrun -f run_vm.f +UVM_TESTNAME=write_miss_modified_victim_test" ;
+           scan_script: "vm_scan.pl ius.flt shell.flt" ;
+	   count : 10;
+      };
+
+};
